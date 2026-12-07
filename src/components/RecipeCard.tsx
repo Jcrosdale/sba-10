@@ -1,6 +1,7 @@
 // Imports
 import type { Recipe } from '../types';
 import { useFavorites } from '../context/FavoritesContext';
+import { Link } from 'react-router-dom';
 
 interface RecipeCardProps {
     recipe: Recipe;
@@ -23,8 +24,10 @@ const RecipeCard = ({ recipe }: RecipeCardProps) => {
 
     return(
         <div className='recipe-card'>
-            <img src={recipe.strMealThumb} alt={recipe.strMeal} />
-            <h3>{recipe.strMeal}</h3>
+            <Link to={`/recipe/${recipe.idMeal}`}>
+                <img src={recipe.strMealThumb} alt={recipe.strMeal} />
+                <h3>{recipe.strMeal}</h3>
+            </Link>
             <button onClick={handleFavorite}>
                 {favorite ? 'Remove Favorite' : 'Add Favorite'}
             </button>

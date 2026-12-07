@@ -35,10 +35,8 @@ export default function App() {
             setRecipes={setRecipes} />}
           />
 
-          <Route path='/recipe'
-           element={
-            <Recipe recipes={recipes}
-              setRecipes={setRecipes} />}
+          <Route path='/recipe/:recipeId'
+           element={<Recipe />}
             />
 
           <Route path='/favorites'
