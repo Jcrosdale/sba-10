@@ -50,7 +50,7 @@ export default function Recipe() {
         const number = index + 1;
 
         return {
-            ingredient: recipe[`strIngredients${number}`],
+            ingredient: recipe[`strIngredient${number}`],
             measure: recipe[`strMeasure${number}`]
         };
     }).filter(item => item.ingredient?.trim());

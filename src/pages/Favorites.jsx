@@ -2,7 +2,6 @@
 import { useEffect, useState } from 'react';
 import { useFavorites } from '../context/FavoritesContext';
 import RecipeCard from '../components/RecipeCard';
-import type { Recipe } from '../types';
 import Spinner from '../components/Spinner';
 import ErrorMessage from '../components/ErrorMessage';
 
@@ -10,9 +9,9 @@ import ErrorMessage from '../components/ErrorMessage';
 export default function Favorites() {
     const { favorites } = useFavorites();
 
-    const [recipes, setRecipes] = useState<Recipe[]>([]);
+    const [recipes, setRecipes] = useState([]);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
         const controller = new AbortController();
@@ -39,13 +38,13 @@ export default function Favorites() {
                         }
 
                         const data = await response.json();
-                        return data.meals?.[0] as Recipe | undefined;
+                        return data.meals?.[0];
                     })
                 );
 
-                setRecipes(results.filter((recipe): recipe is Recipe => Boolean(recipe)));
+                setRecipes(results.filter(Boolean));
             } catch (err) {
-                if (err instanceof Error && err.name !== 'AbortError') {
+                if (err.name !== 'AbortError') {
                     setError(err.message);
                 }
             } finally {

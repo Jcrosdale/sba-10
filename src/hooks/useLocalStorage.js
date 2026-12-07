@@ -1,12 +1,9 @@
 import { useState, useEffect } from "react";
 
-export default function useLocalStorage<T>(key: string, initialValue: T) {
+export default function useLocalStorage(key, initialValue) {
 
     // State to store value
-    const [storedValue, setStoredValue] = useState<T>(() => {
-        if (typeof window === 'undefined') {
-            return initialValue;
-        }
+    const [storedValue, setStoredValue] = useState(() => {
 
         try {
             // Key
@@ -18,10 +15,9 @@ export default function useLocalStorage<T>(key: string, initialValue: T) {
 
         }
     });
+
     // Save state to localStorage with changes
-    useEffect(() => {
-        if (typeof window === 'undefined') return;
-        
+    useEffect(() => { 
         try {
             window.localStorage.setItem(key, JSON.stringify(storedValue));
         } catch (error) {
@@ -29,6 +25,6 @@ export default function useLocalStorage<T>(key: string, initialValue: T) {
         }
     }, [key, storedValue]);
 
-    return [storedValue, setStoredValue] as const;
+    return [storedValue, setStoredValue]
 
 }

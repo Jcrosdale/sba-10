@@ -4,16 +4,20 @@
 // Imports
 import { useState, useEffect } from 'react';
 
-const useFetchData = <T,>(url: string) => {
+const useFetchData = (url) => {
 
-    const [data, setData] = useState<T | null>(null);
+    const [data, setData] = useState(null);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
-        if (!url) return; // Don't fetch if URL is not provided
+        if (!url) {
+            setLoading(false);
+            return; // Don't fetch if URL is not provided
+        }
 
         const controller = new AbortController() // For cleanup
+
         setData(null); // Reset data on new fetch
         setError(null); // Reset error on new fetch
         setLoading(true);
@@ -24,16 +28,19 @@ const useFetchData = <T,>(url: string) => {
                 if (!res.ok) {
                     throw new Error(`HTTP error! status: ${res.status}`);
                 }
-                const result: T = await res.json();
+                const result = await res.json();
                 setData(result);
+
             } catch (err) {
-                if (err instanceof Error && err.name !== 'AbortError') {
+                if (err.name !== 'AbortError') {
                     setError(err.message);
                 }
             } finally {
-                setLoading(false);
+                if (!controller.signal.aborted) {
+                    setLoading(false);
+                }
             }
-        }
+        };
 
         fetchData();
 
@@ -44,7 +51,7 @@ const useFetchData = <T,>(url: string) => {
     }, [url]); // Re-run if url or options change
 
     return { data, loading, error };
-}
+};
 
 // useEffect(() => {
 //     fetch('https://www.themealdb.com/api/json/v1/')

@@ -35,7 +35,7 @@ export default function Navbar() {
                     type="text"
                     placeholder="Search recipes..."
                     value={query}
-                    onChange={(e) => setQuery(e.target,value)} />
+                    onChange={(e) => setQuery(e.target.value)} />
 
                 <button type="submit">Search</button>
             </form>

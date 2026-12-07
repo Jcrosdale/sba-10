@@ -2,36 +2,27 @@
 import { createContext, useContext } from 'react';
 import useLocalStorage from '../hooks/useLocalStorage';
 
-// Interface context
-interface FavoritesContextType {
-    favorites: string[];
-    addFavorite: (id: string) => void; // accepts a string and returns nothing
-    removeFavorite: (id: string) => void;
-    isFavorite: (id: string) => boolean;
-}
-
 // Context
-const FavoritesContext = createContext<FavoritesContextType | undefined>(undefined);
+const FavoritesContext = createContext(undefined);
 
 // Provider
-export const FavoritesProvider = ({ children }: { children: React.ReactNode }) => {
+export const FavoritesProvider = ({ children }) => {
     // Store favorite recipe IDs in state and localStorage
     // Empty array is the initial value
-    const [favorites, setFavorites] = useLocalStorage<string[]>(
-        'favorites', []
-    );
+    const [favorites, setFavorites] = useLocalStorage('favorites', []);
+    
     // Adds a recipe ID to favorites
-    const addFavorite = (id: string) => {
+    const addFavorite = (id) => {
         if (!favorites.includes(id)) {
             setFavorites([...favorites, id]);
         }
     };
     // Remove a recipe ID from favorites
-    const removeFavorite = (id: string) => {
+    const removeFavorite = (id) => {
         setFavorites(favorites.filter(favoriteId => favoriteId !== id));
     };
     // Check if favorited
-    const isFavorite = (id: string) => {
+    const isFavorite = (id) => {
         return favorites.includes(id);
     };
 
@@ -54,9 +45,11 @@ export const FavoritesProvider = ({ children }: { children: React.ReactNode }) =
 // Custom hook
 export const useFavorites = () => {
     const context = useContext(FavoritesContext);
+    
     // Error if outside provider
     if (context === undefined) {
         throw new Error('useFavorites must be used within a FavoritesProvider');
-    }
+        };
+
     return context;
 };

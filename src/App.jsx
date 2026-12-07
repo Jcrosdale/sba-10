@@ -9,13 +9,8 @@ import Recipe from './pages/Recipe';
 import Search from './pages/Search';
 
 import Navbar from './components/Navbar';
-//import RecipeCard from './components/RecipeCard';
-//import ErrorMessage from './components/ErrorMessage';
-
 
 export default function App() {
-
-  const [recipes, setRecipes] = useState([]);
 
   return (
     <div>
@@ -23,28 +18,11 @@ export default function App() {
       <Navbar />
 
       <Routes>
-        <Route path='/'
-        element={
-          <Home recipes={recipes}
-            setRecipes={setRecipes} />}
-          />
-        
-        <Route path='/category:categoryName'
-         element={<Category />}
-          />
-
-          <Route path='/recipe/:recipeId'
-           element={<Recipe />}
-            />
-
-          <Route path='/favorites'
-           element={<Favorites />}
-            />
-
-          <Route path='/search'
-           element={<Search />}
-            />
-
+        <Route path='/' element={<Home />} />
+        <Route path='/category/:categoryName' element={<Category />} />
+        <Route path='/recipe/:recipeId' element={<Recipe />} />
+        <Route path='/favorites' element={<Favorites />} />
+        <Route path='/search' element={<Search />} />
       </Routes>
     </div>
   )

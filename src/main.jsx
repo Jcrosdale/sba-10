@@ -7,9 +7,13 @@ import { FavoritesProvider } from './context/FavoritesContext';
 
 import './index.css';
 
-const root = ReactDOM.createRoot(document.getElementById('root')!);
+const rootElement = document.getElementById('root');
 
-root.render(
+if (!rootElement) {
+  throw new Error('Root element not found');
+}
+
+ReactDOM.createRoot(rootElement).render(
   <React.StrictMode>
     <BrowserRouter>
       <FavoritesProvider>

@@ -1,12 +1,12 @@
 import useFetchData from '../hooks/useFetch';
-import type { Category } from '../types';
 import Spinner from '../components/Spinner';
 import ErrorMessage from '../components/ErrorMessage';
+import { Link } from 'react-router-dom';
 
 const categoryUrl = 'https://www.themealdb.com/api/json/v1/1/categories.php';
 
 export default function Home() {
-    const { data, loading, error } = useFetchData<{ categories: Category[] }>(categoryUrl);
+    const { data, loading, error } = useFetchData(categoryUrl);
 
     if (loading) {
         return <Spinner/>;
@@ -27,6 +27,7 @@ export default function Home() {
             <section>
                 {data.categories.map((category) => (
                     <article key={category.idCategory}>
+                        <Link to={`/category/${encodeURIComponent(category.strCategory)}`}>
                         <img
                             src={category.strCategoryThumb}
                             alt={category.strCategory}
@@ -34,6 +35,7 @@ export default function Home() {
                         />
 
                         <h2>{category.strCategory}</h2>
+                        </Link>
 
                         <p>{category.strCategoryDescription}</p>
                     </article>
