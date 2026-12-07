@@ -1,16 +1,9 @@
-# React + Vite
+Brief description: 
+This project allows me to pull data from the TheMealDB API to browse, search, and save recipes.
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Challenges:
+One of the main challenges was navigating through the different parts of the application and making sure they were working together. I encountered many issues with routing, files, imports, and converting TypeScript files to JavaScript for improved functionality within the scope of the project. At times, there were errors that prevented components from loading despite the code itself being correct. I had to double anytime I connected to the API to make sure the language was matching as well.
 
-Currently, two official plugins are available:
+Design:
+I practice using React hooks such as useState and useEffect to create reusable components throughout the pages. I fetched and dynamically displayed data from the API, while using React Router to navigate between the different pages. I also utilized the Context API to manage any shared application states and localStorage to save recipes.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
