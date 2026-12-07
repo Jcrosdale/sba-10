@@ -1,5 +1,7 @@
 import useFetchData from '../hooks/useFetch';
 import type { Category } from '../types';
+import Spinner from '../components/Spinner';
+import ErrorMessage from '../components/ErrorMessage';
 
 const categoryUrl = 'https://www.themealdb.com/api/json/v1/1/categories.php';
 
@@ -7,11 +9,11 @@ export default function Home() {
     const { data, loading, error } = useFetchData<{ categories: Category[] }>(categoryUrl);
 
     if (loading) {
-        return <p>Loading categories...</p>;
+        return <Spinner/>;
     }
 
     if (error) {
-        return <p>Error: {error}</p>;
+        return <ErrorMessage message={error}/>;
     }
 
     if (!data || !data.categories) {

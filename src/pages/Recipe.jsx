@@ -1,6 +1,8 @@
 import { useParams } from 'react-router-dom';
 import useFetchData from '../hooks/useFetch';
 import { useFavorites } from '../context/FavoritesContext';
+import Spinner from '../components/Spinner';
+import ErrorMessage from '../components/ErrorMessage';
 
 export default function Recipe() {
     // Pull recipe id from URL
@@ -17,12 +19,11 @@ export default function Recipe() {
 
     // Loading state
     if (loading) {
-        return <p>Loading recipe...</p>;
+        return <Spinner/>;
     }
 
-    // Error state
     if (error) {
-        return <p>Error: ${error}</p>;
+        return <ErrorMessage message={error}/>;
     }
 
     // Check if recipe exists

@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import { useFavorites } from '../context/FavoritesContext';
 import RecipeCard from '../components/RecipeCard';
 import type { Recipe } from '../types';
+import Spinner from '../components/Spinner';
+import ErrorMessage from '../components/ErrorMessage';
 
 
 export default function Favorites() {
@@ -58,9 +60,13 @@ export default function Favorites() {
         return () => controller.abort();
     }, [favorites]);
 
-    if (loading) return <p>Loading favorites...</p>;
-
-    if (error) return <p>Error: {error}</p>;
+    if (loading) {
+        return <Spinner/>;
+        }
+    
+    if (error) {
+        return <ErrorMessage message={error}/>;
+        }
 
     return (
         <main>

@@ -29,10 +29,8 @@ export default function App() {
             setRecipes={setRecipes} />}
           />
         
-        <Route path='/category'
-         element={
-          <Category recipes={recipes}
-            setRecipes={setRecipes} />}
+        <Route path='/category:categoryName'
+         element={<Category />}
           />
 
           <Route path='/recipe/:recipeId'
@@ -40,15 +38,11 @@ export default function App() {
             />
 
           <Route path='/favorites'
-           element={
-            <Favorites recipes={recipes}
-              setRecipes={setRecipes} />}
+           element={<Favorites />}
             />
 
           <Route path='/search'
-           element={
-            <Search recipes={recipes}
-              setRecipes={setRecipes} />}
+           element={<Search />}
             />
 
       </Routes>

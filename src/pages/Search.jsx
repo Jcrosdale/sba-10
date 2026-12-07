@@ -2,6 +2,8 @@
 import { useSearchParams } from "react-router-dom";
 import useFetchData from "../hooks/useFetch";
 import RecipeCard from "../components/RecipeCard";
+import Spinner from '../components/Spinner';
+import ErrorMessage from '../components/ErrorMessage';
 
 export default function Search() {
     const [searchParams] = useSearchParams();
@@ -21,12 +23,12 @@ export default function Search() {
     }
     
     if (loading) {
-        return <p>Searching recipess...</p>;
-    }
-
+        return <Spinner/>;
+        }
+    
     if (error) {
-        return <p>Error: {error}</p>;
-    }
+        return <ErrorMessage message={error}/>;
+        }
 
     return (
         <main>
